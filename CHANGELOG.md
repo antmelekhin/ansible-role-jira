@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.33](https://github.com/antmelekhin/ansible-role-jira/compare/v2.0.32...v2.0.33) (2026-12-30)
+
+
+### Fixes
+
+* **version:** jira updated to `11.3.15` version ([#44](https://github.com/antmelekhin/ansible-role-jira/issues/44)) ([6694c9a](https://github.com/antmelekhin/ansible-role-jira/commit/6694c9a8a2f320d0f6f9a46cc09c21b35d1af812))
+
 ## [2.0.32](https://github.com/antmelekhin/ansible-role-jira/compare/v2.0.31...v2.0.32) (2026-10-06)
 
 
