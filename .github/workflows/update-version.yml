@@ -7,17 +7,18 @@ on:
 
 jobs:
   update-version:
-    name: 'Update version'
-    runs-on: 'ubuntu-22.04'
+    uses: 'antmelekhin/github-action-version-updater/.github/workflows/update-version.yml@test'
     permissions:
       contents: 'write'
       pull-requests: 'write'
-    steps:
-      - name: 'Checkout the codebase'
-        uses: 'actions/checkout@v4'
-
-      - name: 'Update version'
-        run: .github/scripts/update-version.sh
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+    with:
+      app_name: 'Jira'
+      json_url: 'https://my.atlassian.com/download/feeds/archived/jira-software.json'
+      json_filter: "[?edition == 'Enterprise' && platform=='Mac OS X, Unix']"
+      json_version_keyname: 'version'
+      json_changelog_keyname: 'releaseNotes'
+      targets: |
+        defaults/main.yml=jira_version
+        meta/argument_specs.yml=argument_specs.main.options.jira_version.default
+    secrets:
+      GH_TOKEN: ${{ secrets.GH_TOKEN }}
